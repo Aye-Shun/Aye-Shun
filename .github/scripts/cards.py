@@ -4,7 +4,7 @@
 
 They only change when I edit this file, so no workflow runs it. What's drawn is
 real: Pathfinder Lab's routes are computed here, the CSV is that repo's own
-example, the Game Boy program is the one in its README, and the Second Opinion
+example, the rent changes come from that repo's table, the Game Boy program is the one in its README, and the Second Opinion
 table comes from its benchmark run of December 24, 2026 (cases c17 and c13).
 """
 
@@ -125,6 +125,24 @@ def gameboy(t):
     return "".join(out)
 
 
+# Points added to the share of renters paying 30% or more of income, 2019 to 2025, and the 90% margin of error
+RENT = [("New Jersey", 4.0, 1.7), ("Sussex", 24.0, 15.1), ("Essex", 4.4, 4.8), ("Camden", 0.8, 6.6), ("Salem", -13.2, 16.7)]
+
+
+def rent(t):
+    def x(points):
+        return 236 + points * 3.9
+
+    out = [f'<path d="M{x(0):g} 12V{PANEL - 10}" stroke="{t["wall"]}" stroke-width="1.5"/>']
+    for i, (place, change, margin) in enumerate(RENT):
+        y, color = 23 + i * 20, t["second"] if i == 0 else t["accent"]
+        clear = abs(change) > margin
+        out += [text(24, y + 4.5, place, 12.5, t["ink"], SANS, 600 if i == 0 else 400),
+                f'<path d="M{x(change - margin):g} {y}H{x(change + margin):g}" stroke="{color}" stroke-width="2.5" stroke-linecap="round"/>',
+                f'<circle cx="{x(change):g}" cy="{y}" r="4.5" fill="{color if clear else t["panel"]}" stroke="{color}" stroke-width="2"/>']
+    return "".join(out)
+
+
 SALES = [line.split(",") for line in """product,units,price
 Notebook,3,4.50
 Pen,,1.25
@@ -132,6 +150,8 @@ Notebook,3,4.50
 Folder,2,""".split("\n")]
 
 CARDS = {
+    "nj-rent-burden": ("NJ Rent Burden", "Python", "Which counties got harder to rent in? Census data",
+                       "shows the state did, but can't rank its counties.", rent),
     "pathfinder-lab": ("Pathfinder Lab", "JavaScript", "Fewest moves (blue) or cheapest ground (orange)?",
                        "Paint a map and watch BFS, Dijkstra and A* search it.", pathfinder),
     "bookmark-api": ("Bookmark API", "Python", "Save links and filter them by tag.",
