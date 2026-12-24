@@ -2,7 +2,7 @@ name: Update Spotify card
 
 on:
   schedule:
-    - cron: "17 12 * * *" # every day at 12:17 UTC; go back to "17 * * * *" (hourly) if the card returns to the README
+    - cron: "17 * * * *" # every hour
   workflow_dispatch:
   push:
     branches: [main]

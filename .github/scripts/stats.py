@@ -1,4 +1,5 @@
-"""Builds stats.svg and stats-dark.svg, the GitHub stats card on the profile README.
+"""Builds stats.svg and stats-dark.svg, the card on the profile README with my
+GitHub numbers and the tools I use.
 
 .github/workflows/stats.yml runs this once a day with the repo's GITHUB_TOKEN
 and commits both files when a number has changed. The README picks one by color
@@ -35,6 +36,7 @@ THEMES = {
     "dark": dict(bg="#0d1117", border="#3d444d", ink="#f0f6fc", muted="#9198a1"),
 }
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif"
+SERIF = "ui-serif,Georgia,Cambria,'Times New Roman',serif"
 
 
 def fetch(login, token):
@@ -55,29 +57,46 @@ def fetch(login, token):
     }
 
 
+# What I use. Edit this by hand.
+TOOLS = [
+    ("Languages", ["Python, Java, JavaScript, Swift,", "C, SQL, R, Assembly"]),
+    ("Frameworks", ["React, FastAPI, SwiftUI, Node.js,", "Vite, Pandas, NumPy, OpenCV"]),
+    ("Tools", ["Git, Docker, PostgreSQL, pytest,", "Jupyter, VS Code"]),
+]
+
+# Same size as the League card, so they sit side by side. The empty strip below
+# is the gap between rows, since a README can't set margins.
+W, H = 416, 272
+GAP_Y = 9
+
+
 def render(s, theme="light"):
     c = THEMES[theme]
-    # x of each column's text; the README shows the card at 500px, and about 290px on phones
     cells = [
-        (24, s["contributions"], "contributions in the last year"),
-        (258, s["prs"], "pull request" if s["prs"] == 1 else "pull requests"),
-        (384, s["repos"], "public repo" if s["repos"] == 1 else "public repos"),
+        (24, s["contributions"], "contributions, past year"),
+        (206, s["prs"], "pull request" if s["prs"] == 1 else "pull requests"),
+        (312, s["repos"], "public repo" if s["repos"] == 1 else "public repos"),
     ]
-    W, H = 500, 92
+    summary = ("On GitHub: " + ", ".join(f"{n:,} {label}" for _, n, label in cells) + ". "
+               + " ".join(f"{name}: {' '.join(lines)}." for name, lines in TOOLS))
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        'role="img" aria-labelledby="t">',
-        '<title id="t">On GitHub: ' + ", ".join(f"{n:,} {label}" for _, n, label in cells) + "</title>",
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H + GAP_Y}" '
+        f'viewBox="0 0 {W} {H + GAP_Y}" role="img" aria-labelledby="t">',
+        f'<title id="t">{summary}</title>',
         "<style>"
-        f".n{{font-family:{SANS};font-size:24px;font-weight:600;fill:{c['ink']}}}"
-        f".l{{font-family:{SANS};font-size:15px;fill:{c['muted']}}}"
+        f".n{{font-family:{SERIF};font-size:25px;font-weight:600;fill:{c['ink']}}}"
+        f".l,.t{{font-family:{SANS};font-size:13px;fill:{c['muted']}}}"
+        f".t{{font-size:14px;fill:{c['ink']}}}"
         "</style>",
-        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="9.5" fill="{c["bg"]}" stroke="{c["border"]}"/>',
     ]
-    for i, (x, n, label) in enumerate(cells):
-        if i:
-            out.append(f'<path d="M{x - 19.5} 24v{H - 48}" stroke="{c["border"]}"/>')
-        out.append(f'<text class="n" x="{x}" y="45">{n:,}</text><text class="l" x="{x}" y="68">{label}</text>')
+    for x, n, label in cells:
+        out.append(f'<text class="n" x="{x}" y="47">{n:,}</text><text class="l" x="{x}" y="68">{label}</text>')
+    out.append(f'<path d="M24 90.5H{W - 24}" stroke="{c["border"]}"/>')
+    for i, (name, lines) in enumerate(TOOLS):
+        y = 118 + i * 54
+        out.append(f'<text class="l" x="24" y="{y}">{name}</text>')
+        out += [f'<text class="t" x="118" y="{y + k * 20}">{line}</text>' for k, line in enumerate(lines)]
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

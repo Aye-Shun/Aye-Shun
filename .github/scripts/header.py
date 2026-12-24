@@ -94,10 +94,15 @@ def render(theme):
         # cap height is about 0.7 of the font size, so this centres the capitals in the gap
         f'<text x="0" y="{middle + size * .35:.1f}" font-family="{SERIF}" font-size="{size}" font-weight="600" '
         f'letter-spacing="-.5" fill="{t["ink"]}">Kenneth Park</text>',
-        f'<polyline points="{line}" fill="none" stroke="{t["route"]}" stroke-width="7" '
+        # The route draws itself once. Without animation support it's simply there.
+        "<style>@media (prefers-reduced-motion:no-preference){"
+        ".r{stroke-dasharray:1;animation:r 2.4s .3s ease-in-out backwards}"
+        ".b{animation:b .3s 2.6s ease-out backwards}"
+        "@keyframes r{from{stroke-dashoffset:1}}@keyframes b{from{opacity:0}}}</style>",
+        f'<polyline class="r" pathLength="1" points="{line}" fill="none" stroke="{t["route"]}" stroke-width="7" '
         'stroke-linecap="round" stroke-linejoin="round"/>',
         f'<circle cx="{ax}" cy="{ay}" r="6.5" fill="{t["hole"]}" stroke="{t["route"]}" stroke-width="5"/>',
-        f'<circle cx="{bx}" cy="{by}" r="9" fill="{t["route"]}"/>',
+        f'<circle class="b" cx="{bx}" cy="{by}" r="9" fill="{t["route"]}"/>',
         "</svg>",
     ]) + "\n"
 

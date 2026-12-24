@@ -26,19 +26,29 @@ A macOS app for League of Legends, written in Swift and SwiftUI. When you lock i
 
 ### [Second Opinion](https://github.com/Aye-Shun/second-opinion)
 
+<p>
+<a href="https://aye-shun.github.io/second-opinion/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/second-opinion-dark.svg"><img src="assets/second-opinion-light.svg" alt="Three findings from the benchmark. All three models found the first. GPT alone found the other two, and Claude and Gemini agreed with both." width="100%" align="top"></picture></a>
+</p>
+
 A command-line tool that has Claude, Gemini and GPT review the same code change, then check each other's findings. I picked the project and approved the design. The models wrote the code, and the commits credit the one that wrote each part.
 
 In the benchmark every model caught all nine planted bugs alone. GPT also found two real problems the other two missed, and both agreed once they saw them. You can [step through the runs](https://aye-shun.github.io/second-opinion/).
 
 ### Smaller projects
 
-- [Pathfinder Lab](https://github.com/Aye-Shun/pathfinder-lab): paint walls and rough terrain on a grid and compare the routes BFS and Dijkstra pick. The line around my name up top is a BFS route.
-- [Bookmark API](https://github.com/Aye-Shun/bookmark-api): save links and filter them by tag. FastAPI and SQLite, with tests.
-- [Game Boy CPU](https://github.com/Aye-Shun/gameboy-cpu): an emulator I started in 2025 and haven't gotten far with. A handful of opcodes work.
+<p>
+<a href="https://github.com/Aye-Shun/pathfinder-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pathfinder-lab-dark.svg"><img src="assets/card-pathfinder-lab-light.svg" alt="Pathfinder Lab, JavaScript: paint walls and rough ground on a map and compare the routes BFS and Dijkstra pick" width="416" align="top"></picture></a>&nbsp;
+<a href="https://github.com/Aye-Shun/bookmark-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bookmark-api-dark.svg"><img src="assets/card-bookmark-api-light.svg" alt="Bookmark API, Python: save links and filter them by tag. FastAPI and SQLite, with tests" width="416" align="top"></picture></a>
+<a href="https://github.com/Aye-Shun/csv-quality-check"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-csv-quality-check-dark.svg"><img src="assets/card-csv-quality-check-light.svg" alt="CSV Quality Check, Python: finds missing cells, repeated rows and rows with the wrong number of fields" width="416" align="top"></picture></a>&nbsp;
+<a href="https://github.com/Aye-Shun/gameboy-cpu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gameboy-cpu-dark.svg"><img src="assets/card-gameboy-cpu-light.svg" alt="Game Boy CPU, Python: an emulator I started in 2025 and haven't gotten far with. A handful of opcodes work" width="416" align="top"></picture></a>
+</p>
+
+The line around my name up top is a shortest route too, found with the same search as Pathfinder Lab.
+
+### Stats, tools and League
 
 <p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="stats-dark.svg">
-  <img src="stats.svg" alt="My GitHub contributions in the last year, pull requests and public repos" width="500" align="top">
-</picture>
+<a href="https://github.com/Aye-Shun?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="stats-dark.svg"><img src="stats.svg" alt="My GitHub numbers, and the languages, frameworks and tools I use" width="416" align="top"></picture></a>&nbsp;
+<a href="https://www.deeplol.gg/summoner/na/New%20CS%20Grad%202027-Hire"><picture><source media="(prefers-color-scheme: dark)" srcset="league-dark.svg"><img src="league.svg" alt="My League of Legends rank and last ranked session" width="416" align="top"></picture></a>
+<a href="https://open.spotify.com/user/kennethpark14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aye-Shun/Aye-Shun/spotify-card/spotify-dark.svg"><img src="https://raw.githubusercontent.com/Aye-Shun/Aye-Shun/spotify-card/spotify.svg" alt="What I last played on Spotify, blank when there is nothing recent" width="416" align="top"></picture></a>
 </p>

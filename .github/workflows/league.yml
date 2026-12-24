@@ -2,7 +2,7 @@ name: Update League card
 
 on:
   schedule:
-    - cron: "41 11 * * *" # every day at 11:41 UTC (the card isn't on the README right now)
+    - cron: "41 */6 * * *" # every 6 hours
   workflow_dispatch:
     inputs:
       force:

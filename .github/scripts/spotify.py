@@ -1,9 +1,10 @@
 """Builds spotify.svg and spotify-dark.svg, a card of the tracks I played most recently on Spotify.
 
-The card isn't on the profile README at the moment, because Spotify returns an
-empty play history for my account.
+Spotify returns an empty play history for my account at the moment, so the
+branch holds two blank images and the README shows nothing in their place. The
+card appears by itself once there are tracks.
 
-.github/workflows/spotify.yml runs this once a day with the SPOTIFY_CLIENT_ID,
+.github/workflows/spotify.yml runs this every hour with the SPOTIFY_CLIENT_ID,
 SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN secrets (spotify_auth.py sets
 them up) and publishes both files to the spotify-card branch. If the secrets are
 missing or the history is empty, it leaves that branch alone. To preview the
@@ -104,11 +105,15 @@ def when(played_at):
     return f"{t:%b} {t.day}, {t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'}"
 
 
+# Empty strip that keeps rows of cards apart, since a README can't set margins
+GAP_Y = 9
+
+
 def render(s, theme="light"):
     c = THEMES[theme]
-    W, pad, art = 560, 28, 104
+    W, pad, art = 416, 24, 84
     tracks = s["tracks"]
-    ix = pad + art + 20
+    ix = pad + art + 16
     top_y = pad
     list_y = top_y + art + 44
     row_h = 44
@@ -117,12 +122,13 @@ def render(s, theme="light"):
     first = tracks[0] if tracks else None
     summary = (f"Last played on Spotify: {first['name']} by {first['artists']}" if first else "No recently played tracks")
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H + GAP_Y}" '
+        f'viewBox="0 0 {W} {H + GAP_Y}" '
         f'role="img" aria-labelledby="t">',
         f'<title id="t">{escape(summary)}</title>',
         "<style>"
-        f".n{{font-family:{SERIF};font-size:20px;font-weight:600;fill:{c['ink']}}}"
-        f".b{{font-family:{SANS};font-size:15px;fill:{c['ink']}}}"
+        f".n{{font-family:{SERIF};font-size:18px;font-weight:600;fill:{c['ink']}}}"
+        f".b{{font-family:{SANS};font-size:14px;fill:{c['ink']}}}"
         f".m{{font-family:{SANS};font-size:13px;fill:{c['muted']}}}"
         f".a{{font-family:{SANS};font-size:13px;font-weight:600;fill:{c['accent']}}}"
         "</style>",
@@ -135,10 +141,10 @@ def render(s, theme="light"):
             f'<defs><clipPath id="art"><rect x="{pad}" y="{top_y}" width="{art}" height="{art}" rx="8"/></clipPath></defs>',
             art_el,
             f'<rect x="{pad + .5}" y="{top_y + .5}" width="{art - 1}" height="{art - 1}" rx="7.5" fill="none" stroke="{c["border"]}"/>',
-            f'<text class="a" x="{ix}" y="{top_y + 20}">Last played</text>'
-            f'<text class="m" x="{ix}" y="{top_y + 40}">{when(first["played_at"])}</text>',
-            f'<text class="n" x="{ix}" y="{top_y + 68}">{escape(fit(first["name"], W - pad - ix, 12.6))}</text>',
-            f'<text class="b" x="{ix}" y="{top_y + 88}">{escape(fit(first["artists"], W - pad - ix, 8.6))}</text>',
+            f'<text class="a" x="{ix}" y="{top_y + 13}">Last played</text>'
+            f'<text class="m" x="{ix}" y="{top_y + 31}">{when(first["played_at"])}</text>',
+            f'<text class="n" x="{ix}" y="{top_y + 57}">{escape(fit(first["name"], W - pad - ix, 11.4))}</text>',
+            f'<text class="b" x="{ix}" y="{top_y + 78}">{escape(fit(first["artists"], W - pad - ix, 8.1))}</text>',
         ]
     else:
         out.append(f'<text class="m" x="{pad}" y="{H / 2 + 5:g}">Nothing played recently</text>')
@@ -150,7 +156,7 @@ def render(s, theme="light"):
             thumb = (f'<clipPath id="a{i}"><rect x="{pad}" y="{y - 18}" width="32" height="32" rx="5"/></clipPath>'
                      f'<image href="{t["art"]}" x="{pad}" y="{y - 18}" width="32" height="32" clip-path="url(#a{i})"/>'
                      if t["art"] else f'<rect x="{pad}" y="{y - 18}" width="32" height="32" rx="5" fill="{c["art"]}"/>')
-            label = fit(f'{t["name"]}, {t["artists"]}', W - 2 * pad - 44 - 150, 8.6)
+            label = fit(f'{t["name"]}, {t["artists"]}', W - 2 * pad - 44 - 118, 8.1)
             out.append(f'{thumb}<text class="b" x="{pad + 44}" y="{y + 4}">{escape(label)}</text>'
                        f'<text class="m" x="{W - pad}" y="{y + 4}" text-anchor="end">{when(t["played_at"])}</text>')
     out.append("</svg>")

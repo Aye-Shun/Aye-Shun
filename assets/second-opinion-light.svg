@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="836" height="248" viewBox="0 0 836 248" role="img" aria-labelledby="t">
+<title id="t">Length check forgets the packet id: raised by Claude, Gemini, GPT; Message handshake never finishes: raised by GPT, then Claude and Gemini agreed; URL parameter lands after the #: raised by GPT, then Claude and Gemini agreed</title>
+<rect x=".5" y=".5" width="835" height="247" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="28" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#59636e" xml:space="preserve">Three findings from the benchmark</text>
+<text x="510" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#1f2328" xml:space="preserve">Claude</text>
+<text x="636" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#1f2328" xml:space="preserve">Gemini</text>
+<text x="762" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#1f2328" xml:space="preserve">GPT</text>
+<path d="M28 66.5H808" stroke="#d1d9e0"/>
+<text x="28" y="103" font-family="ui-serif,Georgia,Cambria,'Times New Roman',serif" font-size="22" font-weight="600" text-anchor="start" fill="#1f2328" xml:space="preserve">Length check forgets the packet id</text>
+<rect x="463" y="79" width="94" height="33" rx="16.5" fill="#0969da"/>
+<text x="510" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" xml:space="preserve">found it</text>
+<rect x="589" y="79" width="94" height="33" rx="16.5" fill="#0969da"/>
+<text x="636" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" xml:space="preserve">found it</text>
+<rect x="715" y="79" width="94" height="33" rx="16.5" fill="#0969da"/>
+<text x="762" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" xml:space="preserve">found it</text>
+<path d="M28 124.5H808" stroke="#d1d9e0"/>
+<text x="28" y="161" font-family="ui-serif,Georgia,Cambria,'Times New Roman',serif" font-size="22" font-weight="600" text-anchor="start" fill="#1f2328" xml:space="preserve">Message handshake never finishes</text>
+<rect x="464" y="138" width="92" height="31" rx="15.5" fill="none" stroke="#d1d9e0" stroke-width="2"/>
+<text x="510" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#59636e" xml:space="preserve">agreed</text>
+<rect x="590" y="138" width="92" height="31" rx="15.5" fill="none" stroke="#d1d9e0" stroke-width="2"/>
+<text x="636" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#59636e" xml:space="preserve">agreed</text>
+<rect x="715" y="137" width="94" height="33" rx="16.5" fill="#0969da"/>
+<text x="762" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" xml:space="preserve">found it</text>
+<path d="M28 182.5H808" stroke="#d1d9e0"/>
+<text x="28" y="219" font-family="ui-serif,Georgia,Cambria,'Times New Roman',serif" font-size="22" font-weight="600" text-anchor="start" fill="#1f2328" xml:space="preserve">URL parameter lands after the #</text>
+<rect x="464" y="196" width="92" height="31" rx="15.5" fill="none" stroke="#d1d9e0" stroke-width="2"/>
+<text x="510" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#59636e" xml:space="preserve">agreed</text>
+<rect x="590" y="196" width="92" height="31" rx="15.5" fill="none" stroke="#d1d9e0" stroke-width="2"/>
+<text x="636" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#59636e" xml:space="preserve">agreed</text>
+<rect x="715" y="195" width="94" height="33" rx="16.5" fill="#0969da"/>
+<text x="762" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" xml:space="preserve">found it</text>
+</svg>

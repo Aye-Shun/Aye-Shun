@@ -36,8 +36,10 @@ QUEUE = int(os.environ.get("LOL_QUEUE", "420"))     # 420 = Ranked Solo/Duo, 440
 TZ = ZoneInfo(os.environ.get("LOL_TIMEZONE", "America/New_York"))
 SESSION_GAP_MIN = 120    # a longer break than this between games ends a session (matches deeplol)
 MATCH_LOOKBACK = 40      # most recent games (any queue) to look through for the latest session
-SHOWN_GAMES = 24         # champion icons on the card (3 rows); the win/loss count covers the whole session
-PER_ROW = 8
+SHOWN_GAMES = 6          # champion icons on the card (one row); the win/loss count covers the whole session
+PER_ROW = 6
+MIN_H = 272              # as tall as the stats card next to it
+GAP_Y = 9                # empty strip that keeps rows of cards apart, since a README can't set margins
 OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUTPUTS = {"light": "league.svg", "dark": "league-dark.svg"}
 
@@ -281,24 +283,25 @@ def render(s, theme="light"):
     summary = (f"League of Legends, {s['riot_id']}. {queue}: {rank}. {season}. "
                + (f"Last session: {session}." if games else "No recent ranked games."))
 
-    W, pad, emb, icon, row_h = 560, 28, 88, 44, 78
-    ix = pad + emb + 20
-    rule_y = pad + emb + 20
-    head_y = rule_y + 34
-    icons_y = head_y + 18
+    W, pad, emb, icon, row_h = 416, 24, 72, 42, 74
+    ix = pad + emb + 16
+    rule_y = pad + emb + 14
+    head_y = rule_y + 30
+    icons_y = head_y + 16
     shown = games[:SHOWN_GAMES]
     rows = -(-len(shown) // PER_ROW)
     step = (W - 2 * pad - icon) / (PER_ROW - 1)   # a full row reaches both margins
-    foot_y = (icons_y + rows * row_h + 18) if shown else head_y + 30
-    H = foot_y + 22
+    H = max(MIN_H, (icons_y + rows * row_h if shown else head_y) + 40)
+    foot_y = H - 20
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H + GAP_Y}" '
+        f'viewBox="0 0 {W} {H + GAP_Y}" '
         'role="img" aria-labelledby="t">',
         *([f"<!-- card-state {json.dumps(s['state'], separators=(',', ':'))} -->"] if s.get("state") else []),
         f'<title id="t">{escape(summary)}</title>',
         "<style>"
-        f".n{{font-family:{SERIF};font-size:22px;font-weight:600;fill:{c['ink']}}}"
-        f".b,.m,.w{{font-family:{SANS};font-size:15px;fill:{c['ink']}}}"
+        f".n{{font-family:{SERIF};font-size:19px;font-weight:600;fill:{c['ink']}}}"
+        f".b,.m,.w{{font-family:{SANS};font-size:14px;fill:{c['ink']}}}"
         f".b,.w{{font-weight:600}}.m{{fill:{c['muted']}}}.k{{font-size:13px}}"
         f".w{{font-size:11px;fill:{c['badge']}}}"
         "</style>",
@@ -309,11 +312,11 @@ def render(s, theme="light"):
     else:
         out.append(f'<circle cx="{pad + emb / 2:g}" cy="{pad + emb / 2:g}" r="{emb / 2 - 8:g}" fill="{c["art"]}"/>')
     out += [
-        f'<text class="n" x="{ix}" y="{pad + 26}">{escape(name)}<tspan fill="{c["muted"]}" font-weight="400">'
+        f'<text class="n" x="{ix}" y="{pad + 20}">{escape(name)}<tspan fill="{c["muted"]}" font-weight="400">'
         f'#{escape(tag)}</tspan></text>',
-        f'<text class="b" x="{ix}" y="{pad + 53}">{escape(rank)}<tspan class="m" font-weight="400" dx="10">'
+        f'<text class="b" x="{ix}" y="{pad + 44}">{escape(rank)}<tspan class="m" font-weight="400" dx="10">'
         f'{escape(queue)}</tspan></text>',
-        f'<text class="m" x="{ix}" y="{pad + 76}">{escape(season)}</text>',
+        f'<text class="m" x="{ix}" y="{pad + 66}">{escape(season)}</text>',
         f'<path d="M{pad} {rule_y}.5H{W - pad}" stroke="{c["border"]}"/>',
     ]
 
@@ -332,7 +335,7 @@ def render(s, theme="light"):
                    f'<image href="{g["icon"]}" x="{x}" y="{y}" width="{icon}" height="{icon}" clip-path="url(#g{i})"/>')
         else:
             art = (f'<rect x="{x}" y="{y}" width="{icon}" height="{icon}" rx="8" fill="{c["art"]}"/>'
-                   f'<text class="m k" x="{mid}" y="{y + 27}" text-anchor="middle">{escape(g["champion"][:3])}</text>')
+                   f'<text class="m k" x="{mid}" y="{y + 26}" text-anchor="middle">{escape(g["champion"][:3])}</text>')
         # the letter means the result doesn't depend on telling the colors apart
         letter = {"win": "W", "loss": "L"}.get(g["result"], "R")
         out.append(f'<g><title>{escape(g["champion"])}, {g["result"]}, {g["kda"]}</title>{art}'
