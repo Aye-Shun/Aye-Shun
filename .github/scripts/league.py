@@ -5,7 +5,9 @@ deeplol only re-checks a player's games when someone presses Update on their
 deeplol page, so the card shows whatever deeplol last saved, with that date.
 
 .github/workflows/league.yml runs this every few hours and commits league.svg
-whenever it changes. To preview the card without fetching, render saved data:
+whenever it changes. A Riot ID that deeplol doesn't know (usually a rename) fails
+the run; temporary deeplol trouble keeps the old card and passes, until the card
+is more than a week old. To preview the card without fetching, render saved data:
 
     python3 .github/scripts/league.py --from-json sample.json
 
@@ -19,6 +21,7 @@ import io
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -35,6 +38,7 @@ QUEUE = int(os.environ.get("LOL_QUEUE", "420"))     # 420 = Ranked Solo/Duo, 440
 TZ = ZoneInfo(os.environ.get("LOL_TIMEZONE", "America/New_York"))
 SESSION_GAP_MIN = 120    # a longer break than this between games ends a session (matches deeplol)
 MATCH_LOOKBACK = 40      # most recent games (any queue) to look through for the latest session
+STALE_AFTER = 7 * 24 * 3600   # during an outage, a card whose data is older than this fails the run
 SHOWN_GAMES = 24         # champion icons on the card (3 rows); the W/L count covers the whole session
 PER_ROW = 8
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "league.svg"))
@@ -70,6 +74,13 @@ class DeeplolDown(Exception):
     """deeplol answered with errors or obviously incomplete data."""
 
 
+class RiotIdNotFound(Exception):
+    """deeplol says there is no player with this Riot ID (HTTP 404 from /summoner/summoner).
+
+    That's not an outage: the player was most likely renamed, and retrying won't help.
+    """
+
+
 def deeplol(path, **params):
     """GET one of deeplol's read-only endpoints, retrying a couple of times on errors."""
     url = f"{DEEPLOL}{path}?{urllib.parse.urlencode(params)}"
@@ -79,6 +90,12 @@ def deeplol(path, **params):
             if not isinstance(data, dict):
                 raise ValueError(f"expected a JSON object, got {type(data).__name__}")
             return data
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and path == "/summoner/summoner":
+                raise RiotIdNotFound(f"HTTP 404 from {path}") from e
+            if attempt == 2:
+                raise DeeplolDown(f"{path}: {e}") from e
+            time.sleep(5 * (attempt + 1))
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
             if attempt == 2:
                 raise DeeplolDown(f"{path}: {e}") from e
@@ -386,11 +403,29 @@ def bust_readme_cache(svg):
             text = f.read()
     except OSError:
         return
+    if "league.svg" not in text:
+        return   # the League card isn't on the README, so there's nothing to update
     version = hashlib.sha1(svg.encode()).hexdigest()[:8]
     new = re.sub(r'src="[^"]*league\.svg(\?v=[0-9a-f]+)?"', f'src="{CARD_URL}?v={version}"', text)
     if new != text:
         with open(README, "w") as f:
             f.write(new)
+
+
+def check_stale(state, now=None):
+    """Say why the saved card can't be kept while deeplol is down, or return None if it can.
+
+    Only called while deeplol is failing. `state` is previous_state(): the data the
+    current league.svg was built from, whose "updated" is when deeplol last saved it.
+    """
+    now = time.time() if now is None else now
+    updated = (state or {}).get("updated")
+    if not updated:
+        return "there is no saved card to keep"
+    age = now - updated
+    if age > STALE_AFTER:
+        return f"the saved card is {int(age // 86400)} days old (limit {STALE_AFTER // 86400})"
+    return None
 
 
 def main():
@@ -403,9 +438,18 @@ def main():
     else:
         try:
             stats = fetch()
+        except RiotIdNotFound:
+            print(f"::error::deeplol doesn't know the Riot ID {RIOT_ID!r} on {PLATFORM.upper()} (HTTP 404), "
+                  "so it was probably renamed. Update the RIOT_ID repository variable "
+                  "(Settings > Secrets and variables > Actions > Variables).")
+            sys.exit(1)
         except DeeplolDown as e:
-            # an outage shouldn't fail the run or replace a good card with an empty one;
-            # the card's "updated" date shows how old it is
+            # An outage shouldn't replace a good card with an empty one, so keep it and pass,
+            # but don't let a dead card sit there unnoticed: fail once it's gone stale.
+            problem = check_stale(previous_state())
+            if problem:
+                print(f"::error::deeplol is having problems ({e}) and {problem}")
+                sys.exit(1)
             print(f"::warning::deeplol is having problems ({e}); keeping the current league.svg")
             return
         if stats is None:

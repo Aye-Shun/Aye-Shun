@@ -2,7 +2,7 @@ name: Update League card
 
 on:
   schedule:
-    - cron: "41 * * * *" # every hour (a run with nothing new makes 3 tiny requests)
+    - cron: "41 */6 * * *" # every 6 hours (a run with nothing new makes 3 tiny requests)
   workflow_dispatch:
     inputs:
       force:
@@ -39,7 +39,7 @@ jobs:
       - name: Build league.svg
         run: python .github/scripts/league.py
         env:
-          RIOT_ID: "Ecionisakiri#9767"
+          RIOT_ID: ${{ vars.RIOT_ID || 'Ecionisakiri#9767' }}
           LOL_PLATFORM: na1
           LOL_TIMEZONE: America/New_York
           LEAGUE_FORCE: ${{ inputs.force }}
