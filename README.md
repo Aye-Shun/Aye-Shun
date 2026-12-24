@@ -18,6 +18,10 @@ Right now most of my time goes into Lanewise and a couple of Roblox games that a
 
 A macOS app for League of Legends. It sets up runes, items and summoner spells when you lock in, and shows spell timers and CS/min in game. Written in Swift and SwiftUI. It only talks to the game through Riot's local APIs.
 
+### Second Opinion
+
+[Second Opinion](https://github.com/Aye-Shun/second-opinion) has Claude, Gemini and GPT review the same code change and then check each other's findings. The three models wrote the code, and each is credited for its part. You can [step through real runs](https://aye-shun.github.io/second-opinion/).
+
 ### Smaller projects
 
 - [Pathfinder Lab](https://github.com/Aye-Shun/pathfinder-lab): paint walls and rough terrain on a grid and watch BFS and Dijkstra pick different routes.
