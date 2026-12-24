@@ -31,7 +31,7 @@ jobs:
       - name: Install Pillow
         run: pip install pillow==12.3.0
 
-      - name: Build spotify.svg
+      - name: Build spotify.svg and spotify-dark.svg
         run: python .github/scripts/spotify.py
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
@@ -40,7 +40,8 @@ jobs:
           CARD_OUT: ${{ runner.temp }}/card/spotify.svg
           CARD_TIMEZONE: America/New_York
 
-      # Its own one-commit branch, so hourly updates don't pile up commits on main
+      # Its own one-commit branch, so hourly updates don't pile up commits on main.
+      # Both cards in $RUNNER_TEMP/card (spotify.svg, spotify-dark.svg) go out together.
       - name: Publish to the spotify-card branch
         run: |
           cd "$RUNNER_TEMP/card" 2>/dev/null || { echo "No card built"; exit 0; }

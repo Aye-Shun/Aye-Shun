@@ -1,8 +1,9 @@
-"""Builds stats.svg, a neofetch-style GitHub stats card for the profile README.
+"""Builds stats.svg and stats-dark.svg, the GitHub stats card for the profile README.
 
 .github/workflows/stats.yml runs this once a day with the repo's GITHUB_TOKEN
-and commits stats.svg whenever the numbers change. To preview the card
-locally without a token, render a saved stats file instead:
+and commits both files whenever the numbers change. The README picks one with
+a <picture> element and prefers-color-scheme. To preview the card locally
+without a token, render a saved stats file instead:
 
     python3 .github/scripts/stats.py --from-json sample.json
 """
@@ -16,7 +17,8 @@ from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 LOGIN = os.environ.get("GH_LOGIN", "Aye-Shun")
-OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "stats.svg"))
+OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUTPUTS = {"light": "stats.svg", "dark": "stats-dark.svg"}
 
 QUERY = """
 query($login: String!) {
@@ -42,11 +44,13 @@ query($login: String!) {
 }
 """
 
-# GitHub dark palette, same as the banner and badges
-BG, BAR, BORDER = "#0d1117", "#010409", "#30363d"
-TEXT, MUTED = "#e6edf3", "#8b949e"
-ANSI = ["#484f58", "#ff7b72", "#3fb950", "#d29922", "#58a6ff", "#bc8cff", "#39c5cf", "#b1bac4"]
-FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+# Same look as assets/header-*.svg: calm, a serif for the name and numbers, no gradients
+THEMES = {
+    "light": dict(bg="#ffffff", border="#d1d9e0", ink="#1f2328", muted="#59636e", accent="#0969da"),
+    "dark": dict(bg="#0d1117", border="#3d444d", ink="#f0f6fc", muted="#9198a1", accent="#4493f8"),
+}
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif"
+SERIF = "ui-serif,Georgia,Cambria,'Times New Roman',serif"
 
 
 def fetch(login, token):
@@ -117,75 +121,52 @@ def uptime(created_at, today):
     return ", ".join(parts)
 
 
-def render(s, today):
-    rows = [
-        ("Uptime", uptime(s["created_at"], today), ""),
-        ("Contributions", f"{s['contributions']:,}", " (last year)"),
-        ("Commits", f"{s['commits']:,}", " (last year)"),
-        ("Pull requests", f"{s['prs']:,}", ""),
-        ("Issues", f"{s['issues']:,}", ""),
-        ("Repos", f"{s['repos']:,}", " public"),
-        ("Stars", f"{s['stars']:,}", ""),
-        ("Followers", f"{s['followers']:,}", ""),
-        ("Streak", plural(s["streak"], "day"), f" (best {s['best_streak']:,})"),
+def render(s, today, theme="light"):
+    c = THEMES[theme]
+    cells = [
+        ("Contributions", f"{s['contributions']:,}"),
+        ("Best streak", plural(s["best_streak"], "day")),
+        ("Pull requests", f"{s['prs']:,}"),
+        ("Public repos", f"{s['repos']:,}"),
     ]
     login = escape(s["login"])
-    summary = f"GitHub stats for {login}: " + ", ".join(f"{k.lower()} {v}{x}" for k, v, x in rows)
+    age = uptime(s["created_at"], today)
+    note = "Contributions and best streak are for the last year."
+    summary = (f"GitHub stats for {login}, on GitHub for {age}: "
+               + ", ".join(f"{k.lower()} {v}" for k, v in cells) + f". {note}")
 
-    W, bar, pad, av, lh = 560, 36, 24, 160, 22
-    ix = pad + av + 32                      # left edge of the info column
-    header_y = bar + 42
-    row0 = header_y + 46
-    blocks_y = row0 + (len(rows) - 1) * lh + 18
-    prompt_y = blocks_y + 50
-    H = prompt_y + 22
-    av_y = (header_y - 14 + blocks_y + 16) / 2 - av / 2   # centred on the info column
-
-    def delay(i):
-        return f'style="animation-delay:{0.15 + i * 0.07:.2f}s"'
-
+    W, pad, av = 560, 28, 64
+    cols, col_w, row_h = 4, (560 - 56) / 4, 64
+    grid_y = pad + av + 30
+    rule_y = grid_y - 8
+    note_y = grid_y + row_h + 16
+    H = note_y + pad - 6
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="{summary}">',
-        f"<title>{summary}</title>",
+        f'role="img" aria-labelledby="t d">',
+        f'<title id="t">GitHub stats for {login}</title>',
+        f'<desc id="d">{escape(summary)}</desc>',
         "<style>"
-        f"text{{font-family:{FONT};font-size:14px;fill:{TEXT}}}"
-        f".k{{fill:#58a6ff;font-weight:700}}.m{{fill:{MUTED}}}.g{{fill:#3fb950;font-weight:700}}.c{{fill:#39c5cf}}"
-        f".t{{font-size:12px;fill:{MUTED}}}"
-        ".r{animation:in .45s cubic-bezier(.2,.8,.2,1) both}"
-        "@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}"
-        ".cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{fill-opacity:0}}"
-        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+        f".n{{font-family:{SERIF};font-size:24px;font-weight:600;fill:{c['ink']}}}"
+        f".v{{font-family:{SANS};font-size:24px;font-weight:600;fill:{c['ink']}}}"
+        f".l,.s{{font-family:{SANS};font-size:13px;fill:{c['muted']}}}"
+        f".s{{font-size:14px}}"
         "</style>",
-        f'<defs><clipPath id="av"><rect x="{pad}" y="{av_y:.1f}" width="{av}" height="{av}" rx="14"/></clipPath></defs>',
-        # window and title bar
-        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{BG}" stroke="{BORDER}"/>',
-        f'<path d="M.5 {bar}V12.5a12 12 0 0 1 12-12h{W - 25}a12 12 0 0 1 12 12V{bar}z" fill="{BAR}"/>',
-        f'<line x1="0" y1="{bar}" x2="{W}" y2="{bar}" stroke="{BORDER}"/>',
-        *(f'<circle cx="{20 + i * 20}" cy="{bar / 2}" r="6" fill="{c}"/>' for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"])),
-        f'<text class="t" x="{W / 2}" y="{bar / 2 + 4}" text-anchor="middle">kenneth@aye-shun: ~ — ghfetch</text>',
-        # avatar
-        f'<g class="r"><image href="{s["avatar"]}" x="{pad}" y="{av_y:.1f}" width="{av}" height="{av}" '
-        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#av)"/>'
-        f'<rect x="{pad}" y="{av_y:.1f}" width="{av}" height="{av}" rx="14" fill="none" stroke="{BORDER}"/></g>',
-        # user@host header and its underline
-        f'<text class="r" {delay(0)} x="{ix}" y="{header_y}"><tspan class="g">{login}</tspan>@<tspan class="k">github</tspan></text>',
-        f'<text class="r m" {delay(0)} x="{ix}" y="{header_y + 20}">{"-" * (len(s["login"]) + 7)}</text>',
+        f'<defs><clipPath id="av"><circle cx="{pad + av / 2}" cy="{pad + av / 2}" r="{av / 2}"/></clipPath></defs>',
+        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        f'<image href="{s["avatar"]}" x="{pad}" y="{pad}" width="{av}" height="{av}" '
+        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#av)"/>',
+        f'<circle cx="{pad + av / 2}" cy="{pad + av / 2}" r="{av / 2 - .5}" fill="none" stroke="{c["border"]}"/>',
+        f'<text class="n" x="{pad + av + 18}" y="{pad + 28}">{login}</text>',
+        f'<text class="s" x="{pad + av + 18}" y="{pad + 50}">On GitHub for {escape(age)}</text>',
+        f'<line x1="{pad}" y1="{rule_y}" x2="{W - pad}" y2="{rule_y}" stroke="{c["border"]}"/>',
     ]
-    for i, (key, value, extra) in enumerate(rows):
-        out.append(
-            f'<text class="r" {delay(i + 1)} x="{ix}" y="{row0 + i * lh}">'
-            f'<tspan class="k">{key}</tspan>: {escape(value)}<tspan class="m">{escape(extra)}</tspan></text>'
-        )
-    out.append(
-        f'<g class="r" {delay(len(rows) + 1)}>'
-        + "".join(f'<rect x="{ix + i * 26}" y="{blocks_y}" width="26" height="16" fill="{c}"/>' for i, c in enumerate(ANSI))
-        + "</g>"
-    )
-    out.append(
-        f'<text class="r" {delay(len(rows) + 2)} x="{pad}" y="{prompt_y}">'
-        f'<tspan class="g">→</tspan> <tspan class="c">~</tspan> <tspan class="cur">█</tspan></text>'
-    )
+    for i, (label, value) in enumerate(cells):
+        x = pad + (i % cols) * col_w
+        y = grid_y + (i // cols) * row_h
+        out.append(f'<text class="v" x="{x:g}" y="{y + 26}">{escape(value)}</text>'
+                   f'<text class="l" x="{x:g}" y="{y + 46}">{escape(label)}</text>')
+    out.append(f'<text class="l" x="{pad}" y="{note_y}">{escape(note)}</text>')
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
@@ -202,10 +183,12 @@ def main():
         if not token:
             raise SystemExit("GITHUB_TOKEN is not set (or pass --from-json)")
         stats = fetch(LOGIN, token)
-    with open(OUT, "w") as f:
-        f.write(render(stats, datetime.now(timezone.utc).date()))
-    print(f"wrote {OUT}")
-
+    today = datetime.now(timezone.utc).date()
+    for theme, name in OUTPUTS.items():
+        path = os.path.join(OUT_DIR, name)
+        with open(path, "w") as f:
+            f.write(render(stats, today, theme))
+        print(f"wrote {path}")
 
 if __name__ == "__main__":
     main()

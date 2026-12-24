@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Build stats.svg
+      - name: Build stats.svg and stats-dark.svg
         run: python3 .github/scripts/stats.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -31,7 +31,7 @@ jobs:
 
       - name: Commit if the numbers changed
         run: |
-          git add stats.svg
+          git add stats.svg stats-dark.svg
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
