@@ -37,13 +37,13 @@ In the benchmark every model caught all nine planted bugs alone. GPT also found 
 ### Smaller projects
 
 <p>
-<a href="https://github.com/Aye-Shun/pathfinder-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pathfinder-lab-dark.svg"><img src="assets/card-pathfinder-lab-light.svg" alt="Pathfinder Lab, JavaScript: paint walls and rough ground on a map and compare the routes BFS and Dijkstra pick" width="416" align="top"></picture></a>&nbsp;
+<a href="https://aye-shun.github.io/pathfinder-lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pathfinder-lab-dark.svg"><img src="assets/card-pathfinder-lab-light.svg" alt="Pathfinder Lab, JavaScript: paint a map and watch BFS, Dijkstra and A* search it" width="416" align="top"></picture></a>&nbsp;
 <a href="https://github.com/Aye-Shun/bookmark-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bookmark-api-dark.svg"><img src="assets/card-bookmark-api-light.svg" alt="Bookmark API, Python: save links and filter them by tag. FastAPI and SQLite, with tests" width="416" align="top"></picture></a>
 <a href="https://github.com/Aye-Shun/csv-quality-check"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-csv-quality-check-dark.svg"><img src="assets/card-csv-quality-check-light.svg" alt="CSV Quality Check, Python: finds missing cells, repeated rows and rows with the wrong number of fields" width="416" align="top"></picture></a>&nbsp;
-<a href="https://github.com/Aye-Shun/gameboy-cpu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gameboy-cpu-dark.svg"><img src="assets/card-gameboy-cpu-light.svg" alt="Game Boy CPU, Python: an emulator I started in 2025 and haven't gotten far with. A handful of opcodes work" width="416" align="top"></picture></a>
+<a href="https://github.com/Aye-Shun/gameboy-cpu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gameboy-cpu-dark.svg"><img src="assets/card-gameboy-cpu-light.svg" alt="Game Boy CPU, Python: the Game Boy's processor in plain Python. All 500 instructions work, with no screen or sound" width="416" align="top"></picture></a>
 </p>
 
-The line around my name up top is a shortest route too, found with the same search as Pathfinder Lab.
+The line around my name up top is a shortest route too, found with the same search as [Pathfinder Lab](https://github.com/Aye-Shun/pathfinder-lab). That card opens the live demo.
 
 ### Stats, tools and League
 

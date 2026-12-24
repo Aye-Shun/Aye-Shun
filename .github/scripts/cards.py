@@ -133,13 +133,13 @@ Folder,2,""".split("\n")]
 
 CARDS = {
     "pathfinder-lab": ("Pathfinder Lab", "JavaScript", "Fewest moves (blue) or cheapest ground (orange)?",
-                       "BFS and Dijkstra often disagree. Paint a map and see.", pathfinder),
+                       "Paint a map and watch BFS, Dijkstra and A* search it.", pathfinder),
     "bookmark-api": ("Bookmark API", "Python", "Save links and filter them by tag.",
                      "FastAPI and SQLite, with tests.", bookmarks),
     "csv-quality-check": ("CSV Quality Check", "Python", "Finds missing cells, repeated rows and rows",
                           "with the wrong number of fields.", lambda t: csv_check(t, SALES)),
-    "gameboy-cpu": ("Game Boy CPU", "Python", "An emulator I started in 2025 and haven't gotten",
-                    "far with. A handful of opcodes work.", gameboy),
+    "gameboy-cpu": ("Game Boy CPU", "Python", "The Game Boy's processor, in plain Python.",
+                    "All 500 instructions work. No screen or sound.", gameboy),
 }
 
 
