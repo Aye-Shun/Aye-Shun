@@ -39,7 +39,7 @@ jobs:
       - name: Build league.svg
         run: python .github/scripts/league.py
         env:
-          RIOT_ID: ${{ vars.RIOT_ID || 'Ecionisakiri#9767' }}
+          RIOT_ID: ${{ vars.RIOT_ID || 'New CS Grad 2027#Hire' }}
           LOL_PLATFORM: na1
           LOL_TIMEZONE: America/New_York
           LEAGUE_FORCE: ${{ inputs.force }}
