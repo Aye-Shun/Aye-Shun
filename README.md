@@ -28,7 +28,7 @@ A macOS app for League of Legends, written in Swift and SwiftUI. When you lock i
 
 A command-line tool that has Claude, Gemini and GPT review the same code change, then check each other's findings. I picked the project and approved the design. The models wrote the code, and the commits credit the one that wrote each part.
 
-In the first benchmark every model caught all eight planted bugs alone, so the cross-checking added nothing. Harder cases are next. You can [step through the runs](https://aye-shun.github.io/second-opinion/).
+In the benchmark every model caught all nine planted bugs alone. GPT also found two real problems the other two missed, and both agreed once they saw them. You can [step through the runs](https://aye-shun.github.io/second-opinion/).
 
 ### Smaller projects
 
