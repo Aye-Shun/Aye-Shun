@@ -1,9 +1,13 @@
 """Builds spotify.svg and spotify-dark.svg, a card of the tracks I played most recently on Spotify.
 
-.github/workflows/spotify.yml runs this every hour with the SPOTIFY_CLIENT_ID,
+The card isn't on the profile README at the moment, because Spotify returns an
+empty play history for my account.
+
+.github/workflows/spotify.yml runs this once a day with the SPOTIFY_CLIENT_ID,
 SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN secrets (spotify_auth.py sets
-them up) and publishes both files to the spotify-card branch, where the README
-picks one by color scheme. Without the secrets it does nothing. Preview with saved data instead of calling Spotify:
+them up) and publishes both files to the spotify-card branch. If the secrets are
+missing or the history is empty, it leaves that branch alone. To preview the
+card, render saved data instead of calling Spotify:
 
     python3 .github/scripts/spotify.py --from-json sample.json
 
@@ -60,17 +64,16 @@ def fetch(client_id, client_secret, refresh_token):
                      headers={"Authorization": f"Basic {auth}", "Content-Type": "application/x-www-form-urlencoded"})
     items = get_json("https://api.spotify.com/v1/me/player/recently-played?limit=20",
                      headers={"Authorization": f"Bearer {token['access_token']}"})["items"]
-    tracks = []
+    tracks, last_uri = [], None
     for it in items:
         t = it["track"]
-        if tracks and tracks[-1]["url"] == t["external_urls"].get("spotify"):
+        if t["uri"] == last_uri:
             continue   # the same song played twice in a row
+        last_uri = t["uri"]
         images = sorted(t["album"]["images"], key=lambda i: i.get("width") or 0)
         tracks.append({
             "name": t["name"],
             "artists": ", ".join(a["name"] for a in t["artists"]),
-            "album": t["album"]["name"],
-            "url": t["external_urls"].get("spotify"),
             "played_at": it["played_at"],
             "art_url": next((i["url"] for i in images if (i.get("width") or 0) >= 200), images[-1]["url"] if images else None),
             "small_url": images[0]["url"] if images else None,

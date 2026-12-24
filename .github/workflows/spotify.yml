@@ -2,7 +2,7 @@ name: Update Spotify card
 
 on:
   schedule:
-    - cron: "17 * * * *" # every hour
+    - cron: "17 12 * * *" # every day at 12:17 UTC; go back to "17 * * * *" (hourly) if the card returns to the README
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false # the publish step passes the token itself
 
       - uses: actions/setup-python@v5
         with:
@@ -40,7 +42,7 @@ jobs:
           CARD_OUT: ${{ runner.temp }}/card/spotify.svg
           CARD_TIMEZONE: America/New_York
 
-      # Its own one-commit branch, so hourly updates don't pile up commits on main.
+      # Its own one-commit branch, so updates don't pile up commits on main.
       # Both cards in $RUNNER_TEMP/card (spotify.svg, spotify-dark.svg) go out together.
       - name: Publish to the spotify-card branch
         run: |

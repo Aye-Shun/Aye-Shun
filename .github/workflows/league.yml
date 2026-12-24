@@ -2,11 +2,11 @@ name: Update League card
 
 on:
   schedule:
-    - cron: "41 */6 * * *" # every 6 hours (a run with nothing new makes 3 tiny requests)
+    - cron: "41 11 * * *" # every day at 11:41 UTC (the card isn't on the README right now)
   workflow_dispatch:
     inputs:
       force:
-        description: Rebuild the card even if deeplol has nothing new
+        description: Rebuild the card even if there's no new game
         type: boolean
         default: false
   push:
@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: league-card
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }} # the latest commit, even if this run had to wait for another
 
       - uses: actions/setup-python@v5
         with:
@@ -36,17 +38,20 @@ jobs:
       - name: Install Pillow
         run: pip install pillow==12.3.0
 
-      - name: Build league.svg
+      - name: Test
+        run: python -m unittest discover -s .github/scripts -p "test_*.py"
+
+      - name: Build league.svg and league-dark.svg
         run: python .github/scripts/league.py
         env:
           RIOT_ID: ${{ vars.RIOT_ID || 'New CS Grad 2027#Hire' }}
           LOL_PLATFORM: na1
           LOL_TIMEZONE: America/New_York
-          LEAGUE_FORCE: ${{ inputs.force }}
+          LEAGUE_FORCE: ${{ inputs.force || github.event_name == 'push' }} # a push means the design changed
 
       - name: Commit if the card changed
         run: |
-          git add league.svg README.md
+          git add league.svg league-dark.svg
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
