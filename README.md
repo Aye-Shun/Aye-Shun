@@ -24,6 +24,14 @@ Right now most of my time goes into Lanewise and a couple of Roblox games that a
 
 A macOS app for League of Legends, written in Swift and SwiftUI. When you lock in a champion it sets up your runes, items and summoner spells. In game, an overlay shows enemy spell timers, CS per minute and objectives. It reads the game only through Riot's local APIs, so there's no memory reading or code injection. The [latest release](https://github.com/Aye-Shun/lanewise/releases/latest) runs on macOS 14 or later.
 
+### [Office Hours Queue](https://github.com/Aye-Shun/office-hours-queue)
+
+<p>
+<a href="https://github.com/Aye-Shun/office-hours-queue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/office-hours-queue-dark.png"><img src="assets/office-hours-queue-light.png" alt="A helper's page showing the student they are with and four people waiting, a student's phone showing a large 2, and another phone saying: Your turn. Dee is ready for you." width="100%" align="top"></picture></a>
+</p>
+
+A live line for office hours, in React, FastAPI and PostgreSQL. Students join with a code and watch their place change. Two helpers can press Next at the same moment and never get the same student, and the tests check that against a real database. It hasn't been used in a class yet.
+
 ### [Second Opinion](https://github.com/Aye-Shun/second-opinion)
 
 <p>
