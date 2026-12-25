@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="836" height="189" viewBox="0 0 836 189" role="img" aria-labelledby="t">
+<title id="t">Latest test runs on GitHub: bookmark-api passing, crash-safe-kv passing, csv-quality-check passing, gameboy-cpu passing, lanewise passing, nj-rent-burden passing, office-hours-queue passing, pathfinder-lab passing, second-opinion passing</title>
+<rect x=".5" y=".5" width="835" height="179" rx="9.5" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="28" y="45" font-family="ui-serif,Georgia,Cambria,'Times New Roman',serif" font-size="21" font-weight="600" text-anchor="start" fill="#1f2328">Tests on GitHub</text>
+<text x="808" y="45" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#59636e">9 of 9 projects passed their last run</text>
+<circle cx="38.5" cy="81.5" r="10.5" fill="#1a7f37"/>
+<path d="M33 82l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">bookmark-api</text>
+<circle cx="38.5" cy="115.5" r="10.5" fill="#1a7f37"/>
+<path d="M33 116l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">crash-safe-kv</text>
+<circle cx="38.5" cy="149.5" r="10.5" fill="#1a7f37"/>
+<path d="M33 150l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">csv-quality-check</text>
+<circle cx="306.5" cy="81.5" r="10.5" fill="#1a7f37"/>
+<path d="M301 82l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">gameboy-cpu</text>
+<circle cx="306.5" cy="115.5" r="10.5" fill="#1a7f37"/>
+<path d="M301 116l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">lanewise</text>
+<circle cx="306.5" cy="149.5" r="10.5" fill="#1a7f37"/>
+<path d="M301 150l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="328" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">nj-rent-burden</text>
+<circle cx="574.5" cy="81.5" r="10.5" fill="#1a7f37"/>
+<path d="M569 82l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">office-hours-queue</text>
+<circle cx="574.5" cy="115.5" r="10.5" fill="#1a7f37"/>
+<path d="M569 116l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">pathfinder-lab</text>
+<circle cx="574.5" cy="149.5" r="10.5" fill="#1a7f37"/>
+<path d="M569 150l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="596" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#1f2328">second-opinion</text>
+</svg>

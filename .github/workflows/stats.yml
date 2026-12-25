@@ -1,4 +1,4 @@
-name: Update stats card
+name: Update stats cards
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/scripts/stats.py
+      - .github/scripts/activity.py
       - .github/workflows/stats.yml
 
 permissions:
@@ -32,12 +33,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: ${{ github.repository_owner }}
 
-      - name: Commit if the numbers changed
+      - name: Build the languages, last changed and tests cards
+        run: python3 .github/scripts/activity.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+
+      - name: Commit if something changed
         run: |
-          git add stats.svg stats-dark.svg
+          git add stats.svg stats-dark.svg assets
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update stats card"
+          git commit -m "Update stats cards"
           git pull --rebase -q
           git push

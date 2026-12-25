@@ -4,7 +4,7 @@
 
 They only change when I edit this file, so no workflow runs it. What's drawn is
 real: Pathfinder Lab's routes are computed here, the CSV is that repo's own
-example, the rent changes come from that repo's table, the power cuts from Crash-safe KV's tests, the Game Boy program is the one in its README, and the Second Opinion
+example, the rent changes come from that repo's table, the power cuts from Crash-safe KV's tests, the Game Boy picture is a recorded game, and the Second Opinion
 table comes from its benchmark run of December 24, 2026 (cases c17 and c13).
 """
 
@@ -113,16 +113,50 @@ def csv_check(t, rows):
     return "".join(out)
 
 
+# The tiles of the emulator's Snake, one color number per pixel: wall, body, food and head.
+SNAKE_TILES = {
+    "1": "33333333 32223222 32223222 33333333 33333333 22223222 22223222 33333333",
+    "2": "03333330 32222223 32222223 32222223 32222223 32222223 32222223 03333330",
+    "3": "00003300 00030000 03333330 33233333 32333333 33333333 03333330 00333300",
+    "4": "03333330 33333333 33033033 33033033 33333333 33333333 33333333 03333330",
+}
+LCD = ("#d3dcb4", "#9aa879", "#526147", "#1e2a23")
+
+
 def gameboy(t):
-    out = []
-    for i, (code, meaning) in enumerate((("06 2A", "LD B, 42"), ("04", "INC B"), ("76", "HALT"))):
-        y = 38 + i * 28
-        out += [text(24, y, code, 14, t["accent"], MONO, 700), text(84, y, meaning, 14, t["ink"], MONO)]
-    for i, (name, value) in enumerate((("B", "43"), ("PC", "4"))):
-        x = 222 + i * 84
-        out += [f'<rect x="{x}.5" y="28.5" width="73" height="67" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>',
-                text(x + 12, 49, name, 12, t["muted"], MONO), text(x + 12, 81, value, 24, t["ink"], MONO, 600)]
-    return "".join(out)
+    """43 moves of a real game, rows 8 to 13 of the screen. snake.txt has a line of tiles per move."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snake.txt")) as f:
+        moves = f.read().split()
+    pixel, size, seconds = W / 160, W / 20, len(moves) * 0.13
+    out = ['<clipPath id="p"><path d="M0 124V10A10 10 0 0 1 10 0H406A10 10 0 0 1 416 10V124Z"/></clipPath>'
+           '<g clip-path="url(#p)" shape-rendering="crispEdges">', rect(0, 0, W, PANEL, LCD[0]), "<defs>"]
+    for tile, rows in SNAKE_TILES.items():
+        out.append(f'<g id="t{tile}">')
+        for y, row in enumerate(rows.split()):
+            x = 0
+            while x < 8:
+                end = x + 1
+                while end < 8 and row[end] == row[x]:
+                    end += 1
+                if row[x] != "0":  # a little too wide and tall, so no gaps show between pixels
+                    out.append(rect(x * pixel, y * pixel, (end - x) * pixel + .1, pixel + .1, LCD[int(row[x])]))
+                x = end
+        out.append("</g>")
+    out.append("</defs>")
+    for cell in range(len(moves[0])):
+        place = f'x="{cell % 20 * size:g}" y="{cell // 20 * size:g}"'
+        for tile in SNAKE_TILES:
+            shown = [move[cell] == tile for move in moves]
+            if all(shown):
+                out.append(f'<use href="#t{tile}" {place}/>')
+            elif any(shown):
+                changes = [i for i in range(len(shown)) if i == 0 or shown[i] != shown[i - 1]]
+                values = ";".join("visible" if shown[i] else "hidden" for i in changes)
+                times = ";".join(f"{i / len(shown):.4g}" for i in changes)
+                out.append(f'<use href="#t{tile}" {place} visibility="{values.split(";")[0]}"><animate '
+                           f'attributeName="visibility" calcMode="discrete" dur="{seconds:g}s" repeatCount="indefinite" '
+                           f'values="{values}" keyTimes="{times}"/></use>')
+    return "".join(out + ["</g>"])
 
 
 # Points added to the share of renters paying 30% or more of income, 2019 to 2025, and the 90% margin of error
@@ -175,8 +209,8 @@ CARDS = {
                      "FastAPI and SQLite, with tests.", bookmarks),
     "csv-quality-check": ("CSV Quality Check", "Python", "Finds missing cells, repeated rows and rows",
                           "with the wrong number of fields.", lambda t: csv_check(t, SALES)),
-    "gameboy-cpu": ("Game Boy CPU", "Python", "The Game Boy's processor, in plain Python.",
-                    "All 500 instructions work. No screen or sound.", gameboy),
+    "gameboy-cpu": ("Game Boy CPU", "Python", "The Game Boy's processor and screen, in plain",
+                    "Python. That's Snake running on it. No sound.", gameboy),
 }
 
 
