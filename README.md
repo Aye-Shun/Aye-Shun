@@ -27,7 +27,7 @@ A macOS app for League of Legends, written in Swift and SwiftUI. When you lock i
 ### [Office Hours Queue](https://github.com/Aye-Shun/office-hours-queue)
 
 <p>
-<a href="https://github.com/Aye-Shun/office-hours-queue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/office-hours-queue-dark.png"><img src="assets/office-hours-queue-light.png" alt="A helper's page showing the student they are with and four people waiting, a student's phone showing a large 2, and another phone saying: Your turn. Dee is ready for you." width="100%" align="top"></picture></a>
+<a href="https://github.com/Aye-Shun/office-hours-queue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/office-hours-queue-dark.gif"><img src="assets/office-hours-queue-light.gif" alt="A recording of three windows. The helper presses Done, call next, and at once the first student's phone turns green and says: Your turn. Dee is ready for you. The other student's phone goes from 2 to 1, and the next press turns that one green." width="100%" align="top"></picture></a>
 </p>
 
 A live line for office hours, in React, FastAPI and PostgreSQL. Students join with a code and watch their place change. Two helpers can press Next at the same moment and never get the same student, and the tests check that against a real database. It hasn't been used in a class yet.
