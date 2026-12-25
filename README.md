@@ -46,14 +46,14 @@ In the benchmark every model caught all nine planted bugs alone. GPT also found 
 
 <p>
 <a href="https://aye-shun.github.io/pathfinder-lab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pathfinder-lab-dark.svg"><img src="assets/card-pathfinder-lab-light.svg" alt="Pathfinder Lab, JavaScript: paint a map and watch BFS, Dijkstra and A* search it" width="416" align="top"></picture></a>&nbsp;
-<a href="https://github.com/Aye-Shun/bookmark-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bookmark-api-dark.svg"><img src="assets/card-bookmark-api-light.svg" alt="Bookmark API, Python: save links and filter them by tag. FastAPI and SQLite, with tests" width="416" align="top"></picture></a>
+<a href="https://github.com/Aye-Shun/crash-safe-kv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-crash-safe-kv-dark.svg"><img src="assets/card-crash-safe-kv-light.svg" alt="Crash-safe KV, Java: a small database that keeps every finished write through a power cut. No libraries." width="416" align="top"></picture></a>
 <a href="https://github.com/Aye-Shun/nj-rent-burden"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nj-rent-burden-dark.svg"><img src="assets/card-nj-rent-burden-light.svg" alt="NJ Rent Burden, Python: which counties got harder to rent in? Census data shows the state did, but can't rank its counties" width="416" align="top"></picture></a>&nbsp;
 <a href="https://github.com/Aye-Shun/gameboy-cpu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gameboy-cpu-dark.svg"><img src="assets/card-gameboy-cpu-light.svg" alt="Game Boy CPU, Python: the Game Boy's processor in plain Python. All 500 instructions work, with no screen or sound" width="416" align="top"></picture></a>
+<a href="https://github.com/Aye-Shun/bookmark-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bookmark-api-dark.svg"><img src="assets/card-bookmark-api-light.svg" alt="Bookmark API, Python: save links and filter them by tag. FastAPI and SQLite, with tests" width="416" align="top"></picture></a>&nbsp;
+<a href="https://github.com/Aye-Shun/csv-quality-check"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-csv-quality-check-dark.svg"><img src="assets/card-csv-quality-check-light.svg" alt="CSV Quality Check, Python: finds missing cells, repeated rows and rows with the wrong number of fields" width="416" align="top"></picture></a>
 </p>
 
 The line around my name up top is a shortest route too, found with the same search as [Pathfinder Lab](https://github.com/Aye-Shun/pathfinder-lab). That card opens the live demo.
-
-There's also [CSV Quality Check](https://github.com/Aye-Shun/csv-quality-check), a small Python script that finds missing cells, repeated rows and malformed lines.
 
 ### Stats, tools and League
 

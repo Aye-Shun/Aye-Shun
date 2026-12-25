@@ -4,7 +4,7 @@
 
 They only change when I edit this file, so no workflow runs it. What's drawn is
 real: Pathfinder Lab's routes are computed here, the CSV is that repo's own
-example, the rent changes come from that repo's table, the Game Boy program is the one in its README, and the Second Opinion
+example, the rent changes come from that repo's table, the power cuts from Crash-safe KV's tests, the Game Boy program is the one in its README, and the Second Opinion
 table comes from its benchmark run of December 24, 2026 (cases c17 and c13).
 """
 
@@ -143,6 +143,21 @@ def rent(t):
     return "".join(out)
 
 
+def crash(t):
+    """A log of finished writes, and one that the power cut stopped halfway."""
+    out = []
+    for i, label in enumerate(("put a", "put b", "del a")):
+        x = 24 + i * 92
+        out += [rect(x, 20, 84, 34, t["accent"], 5), text(x + 42, 42, label, 13, t["bg"], MONO, 600, "middle")]
+    out += [f'<path d="M305 20H349L341 31L351 42L343 54H305A5 5 0 0 1 300 49V25A5 5 0 0 1 305 20Z" fill="none" '
+            f'stroke="{t["second"]}" stroke-width="2"/>',
+            text(322, 42, "put", 13, t["second"], MONO, 600, "middle"),
+            f'<path d="M379 14L364 40H375L369 60L388 32H376Z" fill="{t["second"]}"/>',
+            text(24, 92, "37,236", 21, t["ink"], SERIF, 600), text(100, 92, "simulated power cuts", 13, t["muted"]),
+            text(254, 92, "0", 21, t["ink"], SERIF, 600), text(273, 92, "finished writes lost", 13, t["muted"])]
+    return "".join(out)
+
+
 SALES = [line.split(",") for line in """product,units,price
 Notebook,3,4.50
 Pen,,1.25
@@ -150,6 +165,8 @@ Notebook,3,4.50
 Folder,2,""".split("\n")]
 
 CARDS = {
+    "crash-safe-kv": ("Crash-safe KV", "Java", "A small database that keeps every finished write",
+                      "through a power cut. No libraries.", crash),
     "nj-rent-burden": ("NJ Rent Burden", "Python", "Which counties got harder to rent in? Census data",
                        "shows the state did, but can't rank its counties.", rent),
     "pathfinder-lab": ("Pathfinder Lab", "JavaScript", "Fewest moves (blue) or cheapest ground (orange)?",
