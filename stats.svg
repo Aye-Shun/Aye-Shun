@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="416" height="281" viewBox="0 0 416 281" role="img" aria-labelledby="t">
-<title id="t">On GitHub: 2,535 contributions, past year, 12 pull requests, 9 public repos. Languages: Python, Java, JavaScript, Swift, C, SQL, R, Assembly. Frameworks: React, FastAPI, SwiftUI, Node.js, Vite, Pandas, NumPy, OpenCV. Tools: Git, Docker, PostgreSQL, pytest, Jupyter, VS Code.</title>
+<title id="t">On GitHub: 2,590 contributions, past year, 12 pull requests, 12 public repos. Languages: Python, Java, JavaScript, Swift, C, SQL, R, Assembly. Frameworks: React, FastAPI, SwiftUI, Node.js, Vite, Pandas, NumPy, OpenCV. Tools: Git, Docker, PostgreSQL, pytest, Jupyter, VS Code.</title>
 <style>.n{font-family:ui-serif,Georgia,Cambria,'Times New Roman',serif;font-size:25px;font-weight:600;fill:#1f2328}.l,.t{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;fill:#59636e}.t{font-size:14px;fill:#1f2328}</style>
 <rect x=".5" y=".5" width="415" height="271" rx="9.5" fill="#ffffff" stroke="#d1d9e0"/>
-<text class="n" x="24" y="47">2,535</text><text class="l" x="24" y="68">contributions, past year</text>
+<text class="n" x="24" y="47">2,590</text><text class="l" x="24" y="68">contributions, past year</text>
 <text class="n" x="206" y="47">12</text><text class="l" x="206" y="68">pull requests</text>
-<text class="n" x="312" y="47">9</text><text class="l" x="312" y="68">public repos</text>
+<text class="n" x="312" y="47">12</text><text class="l" x="312" y="68">public repos</text>
 <path d="M24 90.5H392" stroke="#d1d9e0"/>
 <text class="l" x="24" y="118">Languages</text>
 <text class="t" x="118" y="118">Python, Java, JavaScript, Swift,</text>
